@@ -1,359 +1,498 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Learning Methods Visualization</title>
+    <title>English Listening Comprehension Methods</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            margin: 0;
-            padding: 20px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            padding: 40px 20px;
             min-height: 100vh;
         }
 
         .container {
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
-        h1 {
+        .header {
             text-align: center;
-            color: white;
-            font-size: 1.8em;
-            margin-bottom: 40px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            line-height: 1.6;
+            margin-bottom: 60px;
+            position: relative;
         }
 
-        .methods {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 50px;
+        .lang-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #334155;
+            border: 2px solid #475569;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
 
-        .method {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
+        .lang-toggle:hover {
+            background: #475569;
+            transform: scale(1.05);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #60a5fa;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #94a3b8;
+        }
+
+        .method-section {
+            background: #1e293b;
+            border-radius: 16px;
             padding: 40px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
 
         .method-title {
-            font-size: 2em;
-            font-weight: bold;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .method-title.success {
+            color: #4ade80;
+        }
+
+        .method-title.failure {
+            color: #f87171;
+        }
+
+        .description {
+            color: #cbd5e1;
             margin-bottom: 30px;
-            text-align: center;
-        }
-
-        .native {
-            border: 6px solid #4CAF50;
-        }
-
-        .native .method-title {
-            color: #4CAF50;
-        }
-
-        .translate {
-            border: 6px solid #f44336;
-        }
-
-        .translate .method-title {
-            color: #f44336;
+            line-height: 1.6;
+            font-size: 1.05em;
         }
 
         .train-container {
             position: relative;
-            height: 250px;
-            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
-            border-radius: 15px;
+            height: 150px;
+            background: #0f172a;
+            border-radius: 12px;
             overflow: hidden;
-            margin: 30px 0;
-            border: 4px solid #333;
-        }
-
-        .window {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 180px;
-            height: 140px;
-            border: 10px solid #8B4513;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
-            z-index: 10;
-            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
-            transition: left 0.5s ease-out;
-        }
-
-        .window::before {
-            content: '🪟';
-            position: absolute;
-            top: -50px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 2.5em;
-        }
-
-        .window.distracted {
-            animation: windowDistract 14s ease-in-out infinite;
-        }
-
-        @keyframes windowDistract {
-            0% {
-                left: 50%;
-            }
-
-            20% {
-                left: 50%;
-            }
-
-            30% {
-                left: 35%;
-            }
-
-            70% {
-                left: 35%;
-            }
-
-            80% {
-                left: 50%;
-            }
-
-            100% {
-                left: 50%;
-            }
+            margin-bottom: 30px;
         }
 
         .train {
             position: absolute;
+            display: flex;
+            gap: 15px;
             top: 50%;
             transform: translateY(-50%);
-            display: flex;
-            animation: trainMoveLeftToRight 14s linear infinite;
-        }
-
-        @keyframes trainMoveLeftToRight {
-            from {
-                left: -100%;
-            }
-
-            to {
-                left: 100%;
-            }
+            white-space: nowrap;
+            z-index: 5;
         }
 
         .train-car {
-            min-width: 140px;
-            height: 100px;
-            margin: 0 8px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 22px 28px;
+            border-radius: 8px;
             font-size: 1.3em;
-            font-weight: bold;
+            font-weight: 600;
             color: white;
-            border: 4px solid #333;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-            text-align: center;
-            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            filter: blur(6px);
+            transition: filter 0.1s ease;
         }
 
-        .train-car.hard-word {
-            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
-            font-size: 1.4em;
-            border: 4px solid #8B0000;
+        .train-car.in-window {
+            filter: blur(0);
         }
 
-        .explanation {
-            text-align: center;
-            font-size: 1.3em;
-            line-height: 2;
-            color: #333;
-            margin-top: 30px;
+        .train-car.difficult {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
         }
 
-        .result {
-            margin-top: 30px;
-            padding: 30px;
-            border-radius: 15px;
-            font-size: 1.4em;
-            text-align: center;
-            font-weight: bold;
-            line-height: 1.8;
-        }
-
-        .success {
-            background: #C8E6C9;
-            color: #1B5E20;
-            border: 4px solid #4CAF50;
-        }
-
-        .fail {
-            background: #FFCDD2;
-            color: #B71C1C;
-            border: 4px solid #f44336;
+        .window {
+            position: absolute;
+            width: 200px;
+            height: 90px;
+            border: 4px solid #60a5fa;
+            border-radius: 8px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+            pointer-events: none;
         }
 
         .thinking-bubble {
             position: absolute;
-            left: 35%;
-            top: 20px;
-            transform: translateX(-50%);
             background: white;
-            padding: 20px 35px;
-            border-radius: 25px;
-            border: 4px solid #f44336;
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #f44336;
-            z-index: 15;
-            animation: bubblePulse 14s ease-in-out infinite;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            color: #1e293b;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 1.1em;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 20;
+            transition: opacity 0.3s ease;
+            white-space: nowrap;
         }
 
-        @keyframes bubblePulse {
-            0% {
-                opacity: 0;
-            }
-
-            20% {
-                opacity: 0;
-            }
-
-            25% {
-                opacity: 1;
-                transform: translateX(-50%) scale(1);
-            }
-
-            35% {
-                opacity: 1;
-                transform: translateX(-50%) scale(1.05);
-            }
-
-            65% {
-                opacity: 1;
-                transform: translateX(-50%) scale(1);
-            }
-
-            75% {
-                opacity: 0;
-            }
-
-            100% {
-                opacity: 0;
-            }
+        .thinking-bubble.show {
+            opacity: 1;
         }
 
-        .emoji-large {
-            font-size: 3.5em;
-            margin: 15px;
+        .thinking-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid white;
+        }
+
+        .result-box {
+            background: #0f172a;
+            border-left: 4px solid;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .result-box.success {
+            border-color: #4ade80;
+        }
+
+        .result-box.failure {
+            border-color: #f87171;
+        }
+
+        .result-title {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .result-text {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .start-btn {
+            background: #60a5fa;
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .start-btn:hover {
+            background: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(96, 165, 250, 0.4);
         }
     </style>
 </head>
 
 <body>
     <div class="container">
-        <h1>🎧 Listening to: "The company announced significant changes to their policy after receiving feedback from
-            various stakeholders regarding the implementation timeline"</h1>
+        <div class="header">
+            <button class="lang-toggle" onclick="toggleLanguage()">🇻🇳</button>
+            <h1 data-en="English Listening Comprehension" data-vi="Hiểu Tiếng Anh Qua Nghe">Hiểu Tiếng Anh Qua Nghe</h1>
+            <p class="subtitle" data-en="Two Different Approaches to Learning" data-vi="Hai Phương Pháp Học Khác Nhau">
+                Hai Phương Pháp Học Khác Nhau</p>
+        </div>
 
-        <div class="methods">
-            <!-- Native Method -->
-            <div class="method native">
-                <div class="method-title">🪟 NATIVE METHOD - Window Stays Fixed, Train Flows</div>
-
-                <div class="train-container">
-                    <div class="window"></div>
-                    <div class="train">
-                        <div class="train-car">The</div>
-                        <div class="train-car">company</div>
-                        <div class="train-car">announced</div>
-                        <div class="train-car class=" hard-word">significant</div>
-                        <div class="train-car">changes</div>
-                        <div class="train-car">to</div>
-                        <div class="train-car">their</div>
-                        <div class="train-car">policy</div>
-                        <div class="train-car">after</div>
-                        <div class="train-car class=" hard-word">receiving</div>
-                        <div class="train-car">feedback</div>
-                        <div class="train-car">from</div>
-                        <div class="train-car">various</div>
-                        <div class="train-car class=" hard-word">stakeholders</div>
-                        <div class="train-car class=" hard-word">regarding</div>
-                        <div class="train-car">the</div>
-                        <div class="train-car class=" hard-word">implementation</div>
-                        <div class="train-car">timeline</div>
-                    </div>
-                </div>
-
-                <div class="explanation">
-                    👁️ Your attention (window) stays FIXED in one position<br>
-                    🚂 Words flow past you from LEFT to RIGHT<br>
-                    ✨ You observe each word as it passes — NO STOPPING<br>
-                    🎯 Let the entire sentence flow through → Full comprehension!
-                </div>
-
-                <div class="result success">
-                    ✅ RESULT: Captured the COMPLETE sentence!<br>
-                    <span class="emoji-large">💪🎯✨</span><br>
-                    "Công ty thông báo những thay đổi đáng kể về chính sách<br>
-                    sau khi nhận phản hồi từ các bên liên quan về lộ trình triển khai"
+        <!-- Method 1: Native Learning -->
+        <div class="method-section">
+            <h2 class="method-title success">
+                ✓ <span data-en="Method 1: Native Learning (Natural Flow)"
+                    data-vi="Phương Pháp 1: Học Như Người Bản Xứ (Tự Nhiên)">Phương Pháp 1: Học Như Người Bản Xứ (Tự Nhiên)</span>
+            </h2>
+            <p class="description"
+                data-en="Your attention stays focused on the continuous flow of words. Each word becomes clear as it passes through your window of attention, allowing natural comprehension."
+                data-vi="Sự chú ý của bạn tập trung vào luồng từ liên tục. Mỗi từ trở nên rõ ràng khi đi qua cửa sổ chú ý, cho phép hiểu tự nhiên.">
+                Sự chú ý của bạn tập trung vào luồng từ liên tục. Mỗi từ trở nên rõ ràng khi đi qua cửa sổ chú ý, cho phép hiểu tự nhiên.
+            </p>
+            <div class="train-container" id="container1">
+                <div class="train" id="train1"></div>
+                <div class="window"></div>
+            </div>
+            <button class="start-btn" onclick="startMethod1()" data-en="▶ Start Demonstration"
+                data-vi="▶ Bắt Đầu Demo">▶ Bắt Đầu Demo</button>
+            <div class="result-box success">
+                <div class="result-title" data-en="Result: ✓ Complete Understanding"
+                    data-vi="Kết Quả: ✓ Hiểu Hoàn Toàn">Kết Quả: ✓ Hiểu Hoàn Toàn</div>
+                <div class="result-text"
+                    data-en="You captured the entire sentence naturally as each word flowed through your attention. This is how native speakers process language."
+                    data-vi="Bạn nắm bắt toàn bộ câu một cách tự nhiên khi mỗi từ đi qua sự chú ý. Đây là cách người bản xứ xử lý ngôn ngữ.">
+                    Bạn nắm bắt toàn bộ câu một cách tự nhiên khi mỗi từ đi qua sự chú ý. Đây là cách người bản xứ xử lý ngôn ngữ.
                 </div>
             </div>
+        </div>
 
-            <!-- Translation Method -->
-            <div class="method translate">
-                <div class="method-title">🛑 TRANSLATION METHOD - Window Chases the Word</div>
-
-                <div class="train-container">
-                    <div class="window distracted"></div>
-                    <div class="thinking-bubble">
-                        🤔 "stakeholders"??<br>
-                        💭 What's that in Vietnamese?
-                    </div>
-                    <div class="train">
-                        <div class="train-car">The</div>
-                        <div class="train-car">company</div>
-                        <div class="train-car">announced</div>
-                        <div class="train-car hard-word">significant</div>
-                        <div class="train-car">changes</div>
-                        <div class="train-car">to</div>
-                        <div class="train-car">their</div>
-                        <div class="train-car">policy</div>
-                        <div class="train-car">after</div>
-                        <div class="train-car hard-word">receiving</div>
-                        <div class="train-car">feedback</div>
-                        <div class="train-car">from</div>
-                        <div class="train-car">various</div>
-                        <div class="train-car hard-word">stakeholders</div>
-                        <div class="train-car hard-word">regarding</div>
-                        <div class="train-car">the</div>
-                        <div class="train-car hard-word">implementation</div>
-                        <div class="train-car">timeline</div>
-                    </div>
+        <!-- Method 2: Translation Learning -->
+        <div class="method-section">
+            <h2 class="method-title failure">
+                ✗ <span data-en="Method 2: Translation Learning (Getting Stuck)"
+                    data-vi="Phương Pháp 2: Học Qua Dịch (Bị Kẹt)">Phương Pháp 2: Học Qua Dịch (Bị Kẹt)</span>
+            </h2>
+            <p class="description"
+                data-en="When you encounter a difficult word, your attention gets stuck trying to translate it. While you're distracted, the rest of the sentence passes by unnoticed and blurred."
+                data-vi="Khi gặp từ khó, sự chú ý của bạn bị kẹt khi cố dịch nó. Trong khi bạn mất tập trung, phần còn lại của câu trôi qua mờ nhạt không để ý.">
+                Khi gặp từ khó, sự chú ý của bạn bị kẹt khi cố dịch nó. Trong khi bạn mất tập trung, phần còn lại của câu trôi qua mờ nhạt không để ý.
+            </p>
+            <div class="train-container" id="container2">
+                <div class="train" id="train2"></div>
+                <div class="window" id="window2"></div>
+                <div class="thinking-bubble" id="bubble" data-en="🤔 'umbrella'?? 💭 What's that?"
+                    data-vi="🤔 'umbrella'?? 💭 Nghĩa là gì?">
+                    🤔 'umbrella'?? 💭 Nghĩa là gì?
                 </div>
-
-                <div class="explanation">
-                    🛑 You hit a difficult word: "stakeholders"<br>
-                    🔍 Your attention (window) MOVES and FOLLOWS that word<br>
-                    😰 While you're stuck thinking, OTHER WORDS pass by unheard!<br>
-                    ⏰ By the time you understand one word, you've LOST the rest
-                </div>
-
-                <div class="result fail">
-                    ❌ RESULT: Only caught scattered words!<br>
-                    <span class="emoji-large">😵‍💫❓💔</span><br>
-                    "company... stakeholders... implementation... ???"<br>
-                    INCOMPLETE — Cannot understand the full context and meaning
+            </div>
+            <button class="start-btn" onclick="startMethod2()" data-en="▶ Start Demonstration"
+                data-vi="▶ Bắt Đầu Demo">▶ Bắt Đầu Demo</button>
+            <div class="result-box failure">
+                <div class="result-title" data-en="Result: ✗ Missed Most of the Sentence"
+                    data-vi="Kết Quả: ✗ Bỏ Lỡ Hầu Hết Câu">Kết Quả: ✗ Bỏ Lỡ Hầu Hết Câu</div>
+                <div class="result-text"
+                    data-en="You only caught 'umbrella' clearly while everything else remained blurred and passed by unseen. Translation interrupts the natural flow of comprehension."
+                    data-vi="Bạn chỉ bắt được 'umbrella' rõ ràng trong khi mọi thứ khác vẫn mờ và trôi qua không nhìn thấy. Dịch thuật làm gián đoạn luồng hiểu tự nhiên.">
+                    Bạn chỉ bắt được 'umbrella' rõ ràng trong khi mọi thứ khác vẫn mờ và trôi qua không nhìn thấy. Dịch thuật làm gián đoạn luồng hiểu tự nhiên.
                 </div>
             </div>
         </div>
     </div>
+
+    <script>
+        // ========================================
+        // CONFIGURATION - Change sentence here
+        // ========================================
+        const CONFIG = {
+            sentence: "She quickly grabbed her umbrella and ran outside because the rain started falling heavily on the street",
+            difficultWord: "umbrella", // The word that will be highlighted in red in Method 2
+            animationDuration: 12000, // Duration in milliseconds (6000 = 6 seconds)
+            distractionDuration: 2000, // How long window follows the difficult word before returning (2500 = 2.5 seconds)
+        };
+        // ========================================
+
+        const words = CONFIG.sentence.split(" ");
+        let currentLang = 'vi';
+        function createTrainCars(trainId, includeDifficult = false) {
+            const train = document.getElementById(trainId);
+            train.innerHTML = '';
+            words.forEach((word, index) => {
+                const car = document.createElement('div');
+                car.className = 'train-car';
+                if (includeDifficult && word.toLowerCase() === CONFIG.difficultWord.toLowerCase()) {
+                    car.classList.add('difficult');
+                }
+                car.textContent = word;
+                train.appendChild(car);
+            });
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'vi' : 'en';
+            const btn = document.querySelector('.lang-toggle');
+            btn.textContent = currentLang === 'en' ? '🇬🇧' : '🇻🇳';
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        function startMethod1() {
+            const train = document.getElementById('train1');
+            const container = document.getElementById('container1');
+
+            createTrainCars('train1', false);
+
+            const containerRect = container.getBoundingClientRect();
+            train.style.left = containerRect.width + 'px';
+
+            const duration = CONFIG.animationDuration;
+            const startTime = Date.now();
+            const totalDistance = containerRect.width + train.offsetWidth;
+
+            // Window boundaries
+            const windowLeft = containerRect.width / 2 - 100;
+            const windowRight = containerRect.width / 2 + 100;
+
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = elapsed / duration;
+
+                if (progress < 1) {
+                    const currentLeft = containerRect.width - (totalDistance * progress);
+                    train.style.left = currentLeft + 'px';
+
+                    // Check which words are in window
+                    Array.from(train.children).forEach(car => {
+                        const carRect = car.getBoundingClientRect();
+                        const carLeft = carRect.left - containerRect.left;
+                        const carRight = carRect.right - containerRect.left;
+
+                        // Check if any part of the word is in the window
+                        if (carRight >= windowLeft && carLeft <= windowRight) {
+                            car.classList.add('in-window');
+                        } else {
+                            car.classList.remove('in-window');
+                        }
+                    });
+
+                    requestAnimationFrame(animate);
+                } else {
+                    train.style.left = -(train.offsetWidth) + 'px';
+                }
+            }
+
+            animate();
+        }
+
+        function startMethod2() {
+            const train = document.getElementById('train2');
+            const container = document.getElementById('container2');
+            const window2 = document.getElementById('window2');
+            const bubble = document.getElementById('bubble');
+
+            createTrainCars('train2', true);
+
+            const containerRect = container.getBoundingClientRect();
+
+            train.style.left = containerRect.width + 'px';
+
+            // Reset window position
+            window2.style.left = '50%';
+            window2.style.transform = 'translate(-50%, -50%)';
+            bubble.classList.remove('show');
+
+            const duration = CONFIG.animationDuration;
+            const startTime = Date.now();
+            const totalDistance = containerRect.width + train.offsetWidth;
+
+            let difficultWord = null;
+            let windowFollowing = false;
+            let followStartTime = null;
+            let returningToCenter = false;
+
+            // Find difficult word
+            Array.from(train.children).forEach(car => {
+                if (car.classList.contains('difficult')) {
+                    difficultWord = car;
+                }
+            });
+
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = elapsed / duration;
+
+                if (progress < 1) {
+                    const currentLeft = containerRect.width - (totalDistance * progress);
+                    train.style.left = currentLeft + 'px';
+
+                    const windowRect = window2.getBoundingClientRect();
+                    const currentWindowCenter = windowRect.left + windowRect.width / 2 - containerRect.left;
+                    const centerPosition = containerRect.width / 2;
+
+                    // Check if difficult word is entering window and start following
+                    if (difficultWord && !windowFollowing && !returningToCenter) {
+                        const wordRect = difficultWord.getBoundingClientRect();
+                        const wordCenter = wordRect.left + wordRect.width / 2 - containerRect.left;
+
+                        if (Math.abs(wordCenter - currentWindowCenter) < 120) {
+                            windowFollowing = true;
+                            followStartTime = Date.now();
+                            bubble.classList.add('show');
+                        }
+                    }
+
+                    // Check if it's time to return to center
+                    if (windowFollowing && followStartTime &&
+                        (Date.now() - followStartTime) > CONFIG.distractionDuration) {
+                        windowFollowing = false;
+                        returningToCenter = true;
+                        bubble.classList.remove('show');
+                    }
+
+                    // If following, move window with difficult word
+                    if (windowFollowing && difficultWord) {
+                        const wordRect = difficultWord.getBoundingClientRect();
+                        const wordCenter = wordRect.left + wordRect.width / 2 - containerRect.left;
+                        window2.style.left = wordCenter + 'px';
+                        window2.style.transform = 'translate(-50%, -50%)';
+                        bubble.style.left = wordCenter + 'px';
+                    }
+                    // If returning to center, animate back smoothly
+                    else if (returningToCenter) {
+                        const returnProgress = Math.min((Date.now() - (followStartTime + CONFIG.distractionDuration)) / 500, 1);
+                        const easedProgress = 1 - Math.pow(1 - returnProgress, 3); // Ease out
+                        const newPosition = currentWindowCenter + (centerPosition - currentWindowCenter) * easedProgress;
+                        window2.style.left = newPosition + 'px';
+                        window2.style.transform = 'translate(-50%, -50%)';
+                    }
+
+                    // Update blur based on current window position
+                    const finalWindowRect = window2.getBoundingClientRect();
+                    const windowLeft = finalWindowRect.left - containerRect.left;
+                    const windowRight = finalWindowRect.right - containerRect.left;
+
+                    Array.from(train.children).forEach(car => {
+                        const carRect = car.getBoundingClientRect();
+                        const carLeft = carRect.left - containerRect.left;
+                        const carRight = carRect.right - containerRect.left;
+
+                        if (carRight >= windowLeft && carLeft <= windowRight) {
+                            car.classList.add('in-window');
+                        } else {
+                            car.classList.remove('in-window');
+                        }
+                    });
+
+                    requestAnimationFrame(animate);
+                } else {
+                    train.style.left = -(train.offsetWidth) + 'px';
+                }
+            }
+
+            animate();
+        }
+
+        createTrainCars('train1', false);
+        createTrainCars('train2', true);
+    </script>
 </body>
 
 </html>
