@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Methods Visualization</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
+        }
+
+        .methods {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+        }
+
+        .method {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .method-title {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .native {
+            border: 6px solid #4CAF50;
+        }
+
+        .native .method-title {
+            color: #4CAF50;
+        }
+
+        .translate {
+            border: 6px solid #f44336;
+        }
+
+        .translate .method-title {
+            color: #f44336;
+        }
+
+        .train-container {
+            position: relative;
+            height: 250px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+            border: 4px solid #333;
+        }
+
+        .window {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 140px;
+            border: 10px solid #8B4513;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            z-index: 10;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+            transition: left 0.5s ease-out;
+        }
+
+        .window::before {
+            content: '🪟';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5em;
+        }
+
+        .window.distracted {
+            animation: windowDistract 14s ease-in-out infinite;
+        }
+
+        @keyframes windowDistract {
+            0% {
+                left: 50%;
+            }
+
+            20% {
+                left: 50%;
+            }
+
+            30% {
+                left: 35%;
+            }
+
+            70% {
+                left: 35%;
+            }
+
+            80% {
+                left: 50%;
+            }
+
+            100% {
+                left: 50%;
+            }
+        }
+
+        .train {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            animation: trainMoveLeftToRight 14s linear infinite;
+        }
+
+        @keyframes trainMoveLeftToRight {
+            from {
+                left: -100%;
+            }
+
+            to {
+                left: 100%;
+            }
+        }
+
+        .train-car {
+            min-width: 140px;
+            height: 100px;
+            margin: 0 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            border: 4px solid #333;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            padding: 10px;
+        }
+
+        .train-car.hard-word {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+            font-size: 1.4em;
+            border: 4px solid #8B0000;
+        }
+
+        .explanation {
+            text-align: center;
+            font-size: 1.3em;
+            line-height: 2;
+            color: #333;
+            margin-top: 30px;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 1.4em;
+            text-align: center;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        .success {
+            background: #C8E6C9;
+            color: #1B5E20;
+            border: 4px solid #4CAF50;
+        }
+
+        .fail {
+            background: #FFCDD2;
+            color: #B71C1C;
+            border: 4px solid #f44336;
+        }
+
+        .thinking-bubble {
+            position: absolute;
+            left: 35%;
+            top: 20px;
+            transform: translateX(-50%);
+            background: white;
+            padding: 20px 35px;
+            border-radius: 25px;
+            border: 4px solid #f44336;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #f44336;
+            z-index: 15;
+            animation: bubblePulse 14s ease-in-out infinite;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes bubblePulse {
+            0% {
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0;
+            }
+
+            25% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+
+            35% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1.05);
+            }
+
+            65% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+
+            75% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .emoji-large {
+            font-size: 3.5em;
+            margin: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎧 Listening to: "The company announced significant changes to their policy after receiving feedback from
+            various stakeholders regarding the implementation timeline"</h1>
+
+        <div class="methods">
+            <!-- Native Method -->
+            <div class="method native">
+                <div class="method-title">🪟 NATIVE METHOD - Window Stays Fixed, Train Flows</div>
+
+                <div class="train-container">
+                    <div class="window"></div>
+                    <div class="train">
+                        <div class="train-car">The</div>
+                        <div class="train-car">company</div>
+                        <div class="train-car">announced</div>
+                        <div class="train-car class=" hard-word">significant</div>
+                        <div class="train-car">changes</div>
+                        <div class="train-car">to</div>
+                        <div class="train-car">their</div>
+                        <div class="train-car">policy</div>
+                        <div class="train-car">after</div>
+                        <div class="train-car class=" hard-word">receiving</div>
+                        <div class="train-car">feedback</div>
+                        <div class="train-car">from</div>
+                        <div class="train-car">various</div>
+                        <div class="train-car class=" hard-word">stakeholders</div>
+                        <div class="train-car class=" hard-word">regarding</div>
+                        <div class="train-car">the</div>
+                        <div class="train-car class=" hard-word">implementation</div>
+                        <div class="train-car">timeline</div>
+                    </div>
+                </div>
+
+                <div class="explanation">
+                    👁️ Your attention (window) stays FIXED in one position<br>
+                    🚂 Words flow past you from LEFT to RIGHT<br>
+                    ✨ You observe each word as it passes — NO STOPPING<br>
+                    🎯 Let the entire sentence flow through → Full comprehension!
+                </div>
+
+                <div class="result success">
+                    ✅ RESULT: Captured the COMPLETE sentence!<br>
+                    <span class="emoji-large">💪🎯✨</span><br>
+                    "Công ty thông báo những thay đổi đáng kể về chính sách<br>
+                    sau khi nhận phản hồi từ các bên liên quan về lộ trình triển khai"
+                </div>
+            </div>
+
+            <!-- Translation Method -->
+            <div class="method translate">
+                <div class="method-title">🛑 TRANSLATION METHOD - Window Chases the Word</div>
+
+                <div class="train-container">
+                    <div class="window distracted"></div>
+                    <div class="thinking-bubble">
+                        🤔 "stakeholders"??<br>
+                        💭 What's that in Vietnamese?
+                    </div>
+                    <div class="train">
+                        <div class="train-car">The</div>
+                        <div class="train-car">company</div>
+                        <div class="train-car">announced</div>
+                        <div class="train-car hard-word">significant</div>
+                        <div class="train-car">changes</div>
+                        <div class="train-car">to</div>
+                        <div class="train-car">their</div>
+                        <div class="train-car">policy</div>
+                        <div class="train-car">after</div>
+                        <div class="train-car hard-word">receiving</div>
+                        <div class="train-car">feedback</div>
+                        <div class="train-car">from</div>
+                        <div class="train-car">various</div>
+                        <div class="train-car hard-word">stakeholders</div>
+                        <div class="train-car hard-word">regarding</div>
+                        <div class="train-car">the</div>
+                        <div class="train-car hard-word">implementation</div>
+                        <div class="train-car">timeline</div>
+                    </div>
+                </div>
+
+                <div class="explanation">
+                    🛑 You hit a difficult word: "stakeholders"<br>
+                    🔍 Your attention (window) MOVES and FOLLOWS that word<br>
+                    😰 While you're stuck thinking, OTHER WORDS pass by unheard!<br>
+                    ⏰ By the time you understand one word, you've LOST the rest
+                </div>
+
+                <div class="result fail">
+                    ❌ RESULT: Only caught scattered words!<br>
+                    <span class="emoji-large">😵‍💫❓💔</span><br>
+                    "company... stakeholders... implementation... ???"<br>
+                    INCOMPLETE — Cannot understand the full context and meaning
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
