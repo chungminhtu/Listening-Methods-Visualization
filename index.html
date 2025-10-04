@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phương Pháp Học Nghe Tiếng Anh Qua Cửa Sổ Tàu Hỏa</title>
+    <title>Phương Pháp Học Nghe Tiếng Anh Bằng Cửa Sổ Tàu Hỏa</title>
     <style>
         * {
             margin: 0;
@@ -230,44 +230,16 @@
     <div class="container">
         <div class="header">
             <button class="lang-toggle" onclick="toggleLanguage()">🇻🇳</button>
-            <h1 data-en="English Listening Comprehension" data-vi="Hiểu Tiếng Anh Qua Nghe">Hiểu Tiếng Anh Qua Nghe</h1>
+            <h1 data-en="English Listening Comprehension" data-vi="Hiểu Tiếng Anh Qua Listening">Hiểu Tiếng Anh Qua Listening</h1>
             <p class="subtitle" data-en="Two Different Approaches to Learning" data-vi="Hai Phương Pháp Học Khác Nhau">
                 Hai Phương Pháp Học Khác Nhau</p>
-        </div>
-
-        <!-- Method 1: Native Learning -->
-        <div class="method-section">
-            <h2 class="method-title success">
-                ✓ <span data-en="Method 1: Native Learning (Natural Flow)"
-                    data-vi="Phương Pháp 1: Học Như Người Bản Xứ (Tự Nhiên)">Phương Pháp 1: Học Như Người Bản Xứ (Tự Nhiên)</span>
-            </h2>
-            <p class="description"
-                data-en="Your attention stays focused on the continuous flow of words. Each word becomes clear as it passes through your window of attention, allowing natural comprehension."
-                data-vi="Sự chú ý của bạn tập trung vào luồng từ liên tục. Mỗi từ trở nên rõ ràng khi đi qua cửa sổ chú ý, cho phép hiểu tự nhiên.">
-                Sự chú ý của bạn tập trung vào luồng từ liên tục. Mỗi từ trở nên rõ ràng khi đi qua cửa sổ chú ý, cho phép hiểu tự nhiên.
-            </p>
-            <div class="train-container" id="container1">
-                <div class="train" id="train1"></div>
-                <div class="window"></div>
-            </div>
-            <button class="start-btn" onclick="startMethod1()" data-en="▶ Start Demonstration"
-                data-vi="▶ Bắt Đầu Demo">▶ Bắt Đầu Demo</button>
-            <div class="result-box success">
-                <div class="result-title" data-en="Result: ✓ Complete Understanding"
-                    data-vi="Kết Quả: ✓ Hiểu Hoàn Toàn">Kết Quả: ✓ Hiểu Hoàn Toàn</div>
-                <div class="result-text"
-                    data-en="You captured the entire sentence naturally as each word flowed through your attention. This is how native speakers process language."
-                    data-vi="Bạn nắm bắt toàn bộ câu một cách tự nhiên khi mỗi từ đi qua sự chú ý. Đây là cách người bản xứ xử lý ngôn ngữ.">
-                    Bạn nắm bắt toàn bộ câu một cách tự nhiên khi mỗi từ đi qua sự chú ý. Đây là cách người bản xứ xử lý ngôn ngữ.
-                </div>
-            </div>
         </div>
 
         <!-- Method 2: Translation Learning -->
         <div class="method-section">
             <h2 class="method-title failure">
                 ✗ <span data-en="Method 2: Translation Learning (Getting Stuck)"
-                    data-vi="Phương Pháp 2: Học Qua Dịch (Bị Kẹt)">Phương Pháp 2: Học Qua Dịch (Bị Kẹt)</span>
+                    data-vi="Phương Pháp 2: Học Qua Translation (Bị Kẹt)">Phương Pháp 2: Học Qua Translation (Bị Kẹt)</span>
             </h2>
             <p class="description"
                 data-en="When you encounter a difficult word, your attention gets stuck trying to translate it. While you're distracted, the rest of the sentence passes by unnoticed and blurred."
@@ -289,8 +261,36 @@
                     data-vi="Kết Quả: ✗ Bỏ Lỡ Hầu Hết Câu">Kết Quả: ✗ Bỏ Lỡ Hầu Hết Câu</div>
                 <div class="result-text"
                     data-en="You only caught 'umbrella' clearly while everything else remained blurred and passed by unseen. Translation interrupts the natural flow of comprehension."
-                    data-vi="Bạn chỉ bắt được 'umbrella' rõ ràng trong khi mọi thứ khác vẫn mờ và trôi qua không nhìn thấy. Dịch thuật làm gián đoạn luồng hiểu tự nhiên.">
-                    Bạn chỉ bắt được 'umbrella' rõ ràng trong khi mọi thứ khác vẫn mờ và trôi qua không nhìn thấy. Dịch thuật làm gián đoạn luồng hiểu tự nhiên.
+                    data-vi="Bạn chỉ bắt được 'umbrella' rõ ràng trong khi mọi thứ khác vẫn mờ và trôi qua không nhìn thấy. Translation làm gián đoạn flow của việc hiểu.">
+                    Bạn chỉ bắt được 'umbrella' rõ ràng trong khi mọi thứ khác vẫn mờ và trôi qua không nhìn thấy. Translation làm gián đoạn flow của việc hiểu.
+                </div>
+            </div>
+        </div>
+
+        <!-- Method 1: Native Learning -->
+        <div class="method-section">
+            <h2 class="method-title success">
+                ✓ <span data-en="Method 1: Native Learning (Natural Flow)"
+                    data-vi="Phương Pháp 1: Học Như Người Bản Xứ (Natural Flow)">Phương Pháp 1: Học Như Người Bản Xứ (Natural Flow)</span>
+            </h2>
+            <p class="description"
+                data-en="Your attention stays focused on the continuous flow of words. Each word becomes clear as it passes through your window of attention, allowing natural comprehension."
+                data-vi="Sự chú ý của bạn tập trung vào luồng từ liên tục. Mỗi từ trở nên rõ ràng khi đi qua cửa sổ chú ý, cho phép hiểu tự nhiên.">
+                Sự chú ý của bạn tập trung vào luồng từ liên tục. Mỗi từ trở nên rõ ràng khi đi qua cửa sổ chú ý, cho phép hiểu tự nhiên.
+            </p>
+            <div class="train-container" id="container1">
+                <div class="train" id="train1"></div>
+                <div class="window"></div>
+            </div>
+            <button class="start-btn" onclick="startMethod1()" data-en="▶ Start Demonstration"
+                data-vi="▶ Bắt Đầu Demo">▶ Bắt Đầu Demo</button>
+            <div class="result-box success">
+                <div class="result-title" data-en="Result: ✓ Complete Understanding"
+                    data-vi="Kết Quả: ✓ Hiểu Hoàn Toàn">Kết Quả: ✓ Hiểu Hoàn Toàn</div>
+                <div class="result-text"
+                    data-en="You captured the entire sentence naturally as each word flowed through your attention. This is how native speakers process language."
+                    data-vi="Bạn nắm bắt toàn bộ câu một cách tự nhiên khi mỗi từ đi qua sự chú ý. Đây là cách người bản xứ xử lý ngôn ngữ.">
+                    Bạn nắm bắt toàn bộ câu một cách tự nhiên khi mỗi từ đi qua sự chú ý. Đây là cách người bản xứ xử lý ngôn ngữ.
                 </div>
             </div>
         </div>
